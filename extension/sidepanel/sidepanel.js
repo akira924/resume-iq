@@ -47,7 +47,7 @@ function loadPdfModule() {
   pdfModule ??= import('./vendor/resume-pdf.js').catch((err) => {
     console.error('Failed to load the PDF generator', err)
     pdfModule = null
-    throw new Error('The PDF generator is missing. Run "npm run build:extension" in client/, then reload the extension.')
+    throw new BriefError('PDF generator missing', 'The PDF generator is missing. Run "npm run build:extension" in client/, then reload the extension.')
   })
   return pdfModule
 }
