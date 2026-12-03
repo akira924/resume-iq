@@ -258,6 +258,14 @@ async function generate(kind, text) {
   return { path, file, company }
 }
 
+// Records on the server that the user generated a resume for `company` (the server stamps
+// the date and time). The PDF is already saved, so a failure is only logged to the console.
+function logApplication(company) {
+  api('/applications', { method: 'POST', body: { company } }).catch((err) => {
+    console.error('Failed to log the application', err)
+  })
+}
+
 let generating = false
 document.addEventListener('click', async (e) => {
   const button = e.target.closest('[data-generate]')
@@ -270,8 +278,10 @@ document.addEventListener('click', async (e) => {
     // Read the clipboard first, while the click still counts as a user gesture.
     const text = await readClipboard()
     if (!text.trim()) throw new BriefError('Clipboard is empty', 'The clipboard is empty. Copy the JSON from your AI chat first.')
-    const { path, file, company } = await generate(button.dataset.generate, text)
+    const kind = button.dataset.generate
+    const { path, file, company } = await generate(kind, text)
     setDocStatus(company, 'success', { file, detail: `Saved to ${path}` })
+    if (kind === 'resume') logApplication(company)
   } catch (err) {
     if (err instanceof CancelledError) {
       setDocStatus('Cancelled.')
