@@ -19,6 +19,7 @@ const PAGE_SIZES = [4, 8, 16, 32]
 const DEFAULT_LIMIT = 8
 
 const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone
+const timeFormat = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' })
 
 const themeColor = (theme) =>
   (COLOR_THEMES.find((t) => t.value === theme) ?? COLOR_THEMES.find((t) => t.value === DEFAULT_SETTINGS.theme))
@@ -113,7 +114,7 @@ export default function Analytics() {
   useEffect(() => {
     let cancelled = false
     api(`/analytics/applications?${query}`)
-      .then((data) => !cancelled && setResult({ query, data, error: '' }))
+      .then((data) => !cancelled && setResult({ query, data, error: '', fetchedAt: new Date() }))
       .catch((err) => !cancelled && setResult((r) => ({ query, data: r.data, error: err.message })))
     return () => {
       cancelled = true
@@ -135,9 +136,19 @@ export default function Analytics() {
 
   return (
     <section className="content content-wide">
-      <header className="content-header">
+      <header className="content-header analytics-header">
         <h1>Analytics</h1>
         <span className="muted">Job applications per user</span>
+        <div className="analytics-refresh">
+          {result.fetchedAt && (
+            <span className="muted" aria-live="polite">
+              Updated {timeFormat.format(result.fetchedAt)}
+            </span>
+          )}
+          <button type="button" className="secondary small" onClick={reload} disabled={loading}>
+            {loading ? 'Refreshing…' : 'Refresh'}
+          </button>
+        </div>
       </header>
 
       <DateRange key={`${from}|${to}`} from={from} to={to} onChange={(r) => update({ ...r, page: 1 })} />

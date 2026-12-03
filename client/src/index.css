@@ -1367,6 +1367,18 @@ button.danger-outline {
 }
 
 /* Analytics: one application chart per user */
+.analytics-header {
+  flex-wrap: wrap;
+}
+
+/* Pushed to the right end of the header; wraps under the title on narrow screens. */
+.analytics-refresh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  align-self: center;
+}
 .analytics-filters {
   display: flex;
   flex-wrap: wrap;
