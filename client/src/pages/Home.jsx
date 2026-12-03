@@ -3,7 +3,10 @@ import { useAuth } from '../auth/useAuth'
 import { ROLE, ROLE_LABELS } from '../constants'
 import Sidebar from '../components/Sidebar'
 
-const ADMIN_ITEMS = [{ id: 'users', label: 'Users' }]
+const ADMIN_ITEMS = [
+  { id: 'users', label: 'Users' },
+  { id: 'analytics', label: 'Analytics' },
+]
 const USER_ITEMS = [
   { id: 'profile', label: 'Profile' },
   { id: 'ai-prompt', label: 'AI Prompt' },

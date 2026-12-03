@@ -1365,3 +1365,175 @@ button.danger-outline {
     max-height: none;
   }
 }
+
+/* Analytics: one application chart per user */
+.analytics-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+
+.analytics-filters .field-error {
+  flex-basis: 100%;
+}
+
+.analytics-dates {
+  display: flex;
+  gap: 12px;
+}
+
+.analytics-dates label {
+  font-weight: 500;
+}
+
+.analytics-dates input {
+  padding: 6px 10px;
+}
+
+.chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: opacity 0.15s;
+}
+
+.chart-list.is-loading {
+  opacity: 0.55;
+}
+
+.chart-card {
+  padding: 16px 20px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.chart-card-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chart-card-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.chart-card-title .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-card-total {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.chart-card-total strong {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+/* --series is the user's resume theme color, set inline. The themes are dark inks made for
+   white paper, so on the dark surface the bars use a lighter mix of the same hue. */
+.chart {
+  --series-mark: var(--series);
+  position: relative;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chart {
+    --series-mark: color-mix(in oklab, var(--series) 55%, white);
+  }
+}
+
+.chart svg {
+  display: block;
+}
+
+.chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.chart-tick {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-bar {
+  fill: var(--series-mark);
+}
+
+.chart-hover-band {
+  fill: var(--text-h);
+  opacity: 0.05;
+}
+
+.chart-hit {
+  fill: transparent;
+}
+
+.chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chart-tooltip-date {
+  color: var(--muted);
+}
+
+.chart-tooltip-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.chart-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--series-mark);
+}
+
+.chart-data {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.chart-data summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.chart-data .table {
+  margin-top: 8px;
+  max-width: 360px;
+}

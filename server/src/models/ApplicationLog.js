@@ -4,10 +4,13 @@ import mongoose from 'mongoose';
 // (createdAt, set by the server).
 const applicationLogSchema = new mongoose.Schema(
   {
-    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     company: { type: String, required: true, trim: true, maxlength: 200 },
   },
   { timestamps: { createdAt: true, updatedAt: false } },
 );
+
+// Analytics reads one user's entries over a date range.
+applicationLogSchema.index({ user: 1, createdAt: 1 });
 
 export const ApplicationLog = mongoose.model('ApplicationLog', applicationLogSchema);

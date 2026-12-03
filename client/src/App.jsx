@@ -10,6 +10,7 @@ import Welcome from './pages/Welcome'
 import Users from './pages/Users'
 import Profile from './pages/Profile'
 import AiPrompt from './pages/AiPrompt'
+import Analytics from './pages/Analytics'
 
 // The resume builder pulls in the PDF renderer, so it loads only when opened.
 const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder'))
@@ -33,7 +34,13 @@ const router = createBrowserRouter([
         element: <Home />,
         children: [
           { index: true, element: <Welcome /> },
-          { element: <AdminRoute />, children: [{ path: 'users', element: <Users /> }] },
+          {
+            element: <AdminRoute />,
+            children: [
+              { path: 'users', element: <Users /> },
+              { path: 'analytics', element: <Analytics /> },
+            ],
+          },
           {
             element: <UserRoute />,
             children: [
