@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
-import { PAGE_SIZES } from '../constants'
 import { addDays, daysBetween, parseISODate, toISODate, today } from '../dates'
 import { COLOR_THEMES, DEFAULT_SETTINGS } from '../resume/options'
 import ApplicationsChart from '../components/ApplicationsChart'
@@ -15,6 +14,9 @@ const PRESETS = [
   { days: 365, label: '12 months' },
 ]
 const DEFAULT_DAYS = 30
+// Even sizes, so the two-column grid ends on a full row.
+const PAGE_SIZES = [4, 8, 16, 32]
+const DEFAULT_LIMIT = 8
 
 const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone
 
@@ -100,8 +102,8 @@ export default function Analytics() {
   const from = urlRangeOk ? params.get('from') : fallback.from
   const to = urlRangeOk ? params.get('to') : fallback.to
   const page = positiveInt(params.get('page'), 1)
-  const limitParam = positiveInt(params.get('limit'), PAGE_SIZES[0])
-  const limit = PAGE_SIZES.includes(limitParam) ? limitParam : PAGE_SIZES[0]
+  const limitParam = positiveInt(params.get('limit'), DEFAULT_LIMIT)
+  const limit = PAGE_SIZES.includes(limitParam) ? limitParam : DEFAULT_LIMIT
   const query = new URLSearchParams({ from, to, tz: TIME_ZONE, page, limit }).toString()
 
   // `query` records which request `data` belongs to; a mismatch means a fetch is in flight.
@@ -132,7 +134,7 @@ export default function Analytics() {
   }
 
   return (
-    <section className="content">
+    <section className="content content-wide">
       <header className="content-header">
         <h1>Analytics</h1>
         <span className="muted">Job applications per user</span>
@@ -185,6 +187,7 @@ export default function Analytics() {
             limit={data.limit}
             onPageChange={(p) => update({ page: p })}
             onLimitChange={(l) => update({ page: 1, limit: l })}
+            pageSizes={PAGE_SIZES}
           />
         </>
       )}

@@ -13,7 +13,16 @@ function pageList(page, totalPages) {
   return pages
 }
 
-export default function Pagination({ page, totalPages, total, limit, onPageChange, onLimitChange }) {
+// pageSizes: the per-page choices (default PAGE_SIZES).
+export default function Pagination({
+  page,
+  totalPages,
+  total,
+  limit,
+  onPageChange,
+  onLimitChange,
+  pageSizes = PAGE_SIZES,
+}) {
   const from = total === 0 ? 0 : (page - 1) * limit + 1
   const to = Math.min(page * limit, total)
 
@@ -62,7 +71,7 @@ export default function Pagination({ page, totalPages, total, limit, onPageChang
       <label className="page-size">
         Per page
         <select value={limit} onChange={(e) => onLimitChange(Number(e.target.value))}>
-          {PAGE_SIZES.map((n) => (
+          {pageSizes.map((n) => (
             <option key={n} value={n}>
               {n}
             </option>
