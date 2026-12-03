@@ -8,6 +8,7 @@ import Pagination from '../components/Pagination'
 
 const MAX_RANGE_DAYS = 366 // same limit as the server
 const PRESETS = [
+  { days: 1, label: 'Today' },
   { days: 7, label: '7 days' },
   { days: 30, label: '30 days' },
   { days: 90, label: '90 days' },
