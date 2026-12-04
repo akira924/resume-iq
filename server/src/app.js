@@ -7,6 +7,7 @@ import resumeSettingsRoutes from './routes/resumeSettings.js';
 import promptRoutes from './routes/prompts.js';
 import applicationRoutes from './routes/applications.js';
 import analyticsRoutes from './routes/analytics.js';
+import { requireExtensionVersion } from './middleware/extensionVersion.js';
 
 export function createApp() {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp() {
   app.use(cookieParser());
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
+  app.use('/api', requireExtensionVersion);
   app.use('/api/auth', authRoutes);
   app.use('/api/users', userRoutes);
   app.use('/api/profile', profileRoutes);
