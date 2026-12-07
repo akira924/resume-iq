@@ -1408,6 +1408,21 @@ button.danger-outline {
   padding: 6px 10px;
 }
 
+.analytics-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.analytics-group-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* Two columns once each chart can be at least 440px wide; one column below that. */
 .chart-list {
   display: grid;
@@ -1444,9 +1459,19 @@ button.danger-outline {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  margin-right: auto; /* keeps the total next to the pin button */
 }
 
-.chart-card-title h2 {
+.chart-card-pin {
+  flex-shrink: 0;
+  margin: -4px -8px 0 -8px;
+}
+
+.chart-card-pin[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.chart-card-title h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 600;

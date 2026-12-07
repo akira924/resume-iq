@@ -24,6 +24,11 @@ const userSchema = new mongoose.Schema(
       enum: Object.values(STATUS),
       default: STATUS.INACTIVE,
     },
+    // Admins only: users pinned to the top of the analytics page, in pin order.
+    analyticsPins: {
+      type: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+      default: undefined,
+    },
   },
   { timestamps: true },
 );
