@@ -59,6 +59,12 @@
       "js": ["content/capture-button.js", "content/rippling.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.bamboohr.com/*"],
+      "js": ["content/capture-button.js", "content/bamboohr.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
