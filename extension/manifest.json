@@ -51,7 +51,7 @@
     },
     {
       "matches": ["https://builtin.com/*", "https://*.builtin.com/*"],
-      "js": ["content/hotkeys.js", "content/capture-button.js", "content/builtin.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/applied-marker.js", "content/builtin.js"],
       "run_at": "document_idle"
     },
     {
