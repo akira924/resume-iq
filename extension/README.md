@@ -80,6 +80,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `content/jobvite.js` | Jobvite job boards (`*.jobvite.com`, such as `jobs.jobvite.com`): the job title, the meta line (department, location) and the job description |
 | `content/paylocity.js` | Paylocity job boards (`*.paylocity.com`, such as `recruiting.paylocity.com`): the job title, the location line and the job details (description and requirements) |
 | `content/jobright.js` | Jobright (`jobright.ai`): the company name, job title, job metadata, company summary and the sections of the job overview |
+| `content/remoterocketship.js` | Remote Rocketship (`remoterocketship.com`): the company name and the whole job page except the apply area |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |

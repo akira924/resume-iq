@@ -107,6 +107,12 @@
       "js": ["content/capture-button.js", "content/jobright.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://remoterocketship.com/*", "https://*.remoterocketship.com/*"],
+      "js": ["content/capture-button.js", "content/remoterocketship.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
