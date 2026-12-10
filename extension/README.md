@@ -77,6 +77,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `content/applytojob.js` | JazzHR job boards (`applytojob.com`): the job title, its attributes (location, employment type, experience) and the job description |
 | `content/adp.js` | ADP job boards (`*.adp.com`, such as Workforce Now): the job title, the worker category and locations under it, and the job description |
 | `content/lever.js` | Lever job boards (`jobs.lever.co`, `jobs.eu.lever.co`): the job headline (title, location, team, commitment) and every section of the job description up to the AI disclaimer |
+| `content/jobvite.js` | Jobvite job boards (`*.jobvite.com`, such as `jobs.jobvite.com`): the job title, the meta line (department, location) and the job description |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |

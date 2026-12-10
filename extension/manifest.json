@@ -89,6 +89,12 @@
       "js": ["content/capture-button.js", "content/lever.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.jobvite.com/*"],
+      "js": ["content/capture-button.js", "content/jobvite.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
