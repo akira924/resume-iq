@@ -77,6 +77,12 @@
       "js": ["content/capture-button.js", "content/applytojob.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.adp.com/*"],
+      "js": ["content/capture-button.js", "content/adp.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
