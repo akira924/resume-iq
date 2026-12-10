@@ -31,9 +31,14 @@
       "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
       "js": ["content/chatgpt.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.ziprecruiter.com/*"],
+      "js": ["content/ziprecruiter.js"],
+      "run_at": "document_idle"
     }
   ],
-  "permissions": ["sidePanel", "cookies", "clipboardRead"],
+  "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   },
