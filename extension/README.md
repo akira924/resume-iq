@@ -69,6 +69,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `content/capture-button.js` | The job site capture button: round binoculars button at the bottom left, shown while you are signed in and a job is open. Copies the job word for word; the icon then crossfades to a check mark and back. Loaded before each site script below |
 | `content/ziprecruiter.js` | ZipRecruiter: job title, location line, `Company: <name>` and the job description |
 | `content/greenhouse.js` | Greenhouse job boards, including ones embedded in company career pages: the job header (title, location; not the Apply button) and the job description |
+| `content/ashby.js` | Ashby job boards, including ones embedded in company career pages: the job title and the job description (Overview tab) |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |
