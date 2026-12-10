@@ -66,7 +66,9 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `manifest.json` | MV3 manifest: side panel, permissions |
 | `background.js` | Makes a toolbar click open the side panel; builds the theme color and resume prompt for the content scripts |
 | `content/chatgpt.js` | Resume / Cover letter buttons above the ChatGPT input, followed by a pencil Q/A button. Resume sends the prompt plus the job description from the clipboard; Q/A sends the prompt saved on the app's AI Prompt page (`GET /api/prompts`) |
-| `content/ziprecruiter.js` | Round binoculars button at the bottom left of ZipRecruiter while you are signed in and a job is open. Copies the job title, location line, `Company: <name>` and the job description, word for word, to the clipboard; the icon then crossfades to a check mark and back |
+| `content/capture-button.js` | The job site capture button: round binoculars button at the bottom left, shown while you are signed in and a job is open. Copies the job word for word; the icon then crossfades to a check mark and back. Loaded before each site script below |
+| `content/ziprecruiter.js` | ZipRecruiter: job title, location line, `Company: <name>` and the job description |
+| `content/greenhouse.js` | Greenhouse job boards, including ones embedded in company career pages: the job header (title, location; not the Apply button) and the job description |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |

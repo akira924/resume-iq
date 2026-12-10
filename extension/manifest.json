@@ -34,8 +34,14 @@
     },
     {
       "matches": ["https://*.ziprecruiter.com/*"],
-      "js": ["content/ziprecruiter.js"],
+      "js": ["content/capture-button.js", "content/ziprecruiter.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.greenhouse.io/*"],
+      "js": ["content/capture-button.js", "content/greenhouse.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
