@@ -2,10 +2,10 @@
 // user generated a resume for that company before. Each site script is listed after this file
 // in manifest.json and calls
 //
-//   resumeiqApplied.watch({ findCards, companyOf, markAfter })
+//   resumeiqApplied.watch({ findCards, companyOf, markBefore })
 //
 // `findCards()` returns the job cards in the list, `companyOf(card)` the card's company name,
-// and, optionally, `markAfter(card)` an element the mark goes right after, inline. Without it
+// and, optionally, `markBefore(card)` an element the mark goes right before, inline. Without it
 // (or when it returns null) the mark is a badge pinned to the card's top left corner. Cards
 // whose company matches get a red burning skull icon.
 //
@@ -55,7 +55,7 @@ var resumeiqApplied = (() => {
     return ''
   }
 
-  function watch({ findCards, companyOf, markAfter = () => null }) {
+  function watch({ findCards, companyOf, markBefore = () => null }) {
     let folderKeys = new Set()
 
     function makeMarker(company, inline) {
@@ -65,7 +65,7 @@ var resumeiqApplied = (() => {
       marker.setAttribute('aria-label', 'Resume already generated')
       marker.title = `ResumeIQ: resume already generated for ${company}`
       marker.style.cssText = inline
-        ? 'display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;line-height:0;flex:none;'
+        ? 'display:inline-flex;align-items:center;vertical-align:middle;line-height:0;flex:none;'
         : // Pinned to the card's top left corner, above the card's own content and overlay button.
           'position:absolute;top:4px;left:16px;z-index:2;display:flex;line-height:0;pointer-events:auto;'
       marker.innerHTML = MARK_ICON
@@ -81,14 +81,14 @@ var resumeiqApplied = (() => {
         const key = companyKey(company)
         if (!key || !folderKeys.has(key)) continue
         let marker = card.querySelector(`[${MARKER_ATTR}]`)
-        const anchor = markAfter(card)
-        const placed = anchor ? marker?.previousElementSibling === anchor : marker?.parentElement === card
+        const anchor = markBefore(card)
+        const placed = anchor ? marker?.nextElementSibling === anchor : marker?.parentElement === card
         if (!marker || marker.dataset.company !== key || !placed) {
           marker?.remove()
           marker = makeMarker(company, Boolean(anchor))
           marker.dataset.company = key
           if (anchor) {
-            anchor.after(marker)
+            anchor.before(marker)
           } else {
             // The badge is positioned against the card.
             if (getComputedStyle(card).position === 'static') card.style.position = 'relative'

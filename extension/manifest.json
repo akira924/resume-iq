@@ -104,7 +104,7 @@
     },
     {
       "matches": ["https://jobright.ai/*", "https://*.jobright.ai/*"],
-      "js": ["content/capture-button.js", "content/jobright.js"],
+      "js": ["content/capture-button.js", "content/applied-marker.js", "content/jobright.js"],
       "run_at": "document_idle",
       "all_frames": true
     },

@@ -9,6 +9,9 @@
 //   <job overview sections>
 //
 // The button itself is in capture-button.js.
+//
+// It also marks job cards in the list whose company already has a folder in the ResumeIQ save
+// location (see applied-marker.js).
 ;(() => {
   const { mount, isVisible, textOf } = resumeiqCapture
 
@@ -20,6 +23,11 @@
     title: 'h1[class*="index_job-title__"]',
     metadata: '[class*="index_job-metadata-row__"]',
     summary: '[class*="index_company-summary__"]',
+    // A job card in the list, and the company name in it.
+    card: '.job-card-flag-classname',
+    cardCompany: '[class*="index_company-name__"]',
+    // The first of the card's action buttons (ban, heart, ...), not counting our own mark.
+    cardAction: '[class*="index_actions-group__"] > :not([data-resumeiq-applied])',
   }
 
   // The job overview that's on screen, or null.
@@ -75,4 +83,9 @@
   }
 
   mount({ findJob, captureJob })
+  resumeiqApplied.watch({
+    findCards: () => document.querySelectorAll(SELECTORS.card),
+    companyOf: (card) => resumeiqApplied.firstTextOf(card.querySelector(SELECTORS.cardCompany)),
+    markBefore: (card) => card.querySelector(SELECTORS.cardAction),
+  })
 })()
