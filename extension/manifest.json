@@ -113,6 +113,12 @@
       "js": ["content/capture-button.js", "content/remoterocketship.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.workable.com/*"],
+      "js": ["content/capture-button.js", "content/workable.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
