@@ -48,6 +48,11 @@
       "js": ["content/capture-button.js", "content/ashby.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://builtin.com/*", "https://*.builtin.com/*"],
+      "js": ["content/capture-button.js", "content/builtin.js"],
+      "run_at": "document_idle"
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
