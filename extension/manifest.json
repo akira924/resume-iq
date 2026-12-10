@@ -29,100 +29,100 @@
   "content_scripts": [
     {
       "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
-      "js": ["content/chatgpt.js"],
+      "js": ["content/hotkeys.js", "content/chatgpt.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://*.ziprecruiter.com/*"],
-      "js": ["content/capture-button.js", "content/applied-marker.js", "content/ziprecruiter.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/applied-marker.js", "content/ziprecruiter.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://*.greenhouse.io/*"],
-      "js": ["content/capture-button.js", "content/greenhouse.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/greenhouse.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.ashbyhq.com/*"],
-      "js": ["content/capture-button.js", "content/ashby.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/ashby.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://builtin.com/*", "https://*.builtin.com/*"],
-      "js": ["content/capture-button.js", "content/builtin.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/builtin.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://*.rippling.com/*"],
-      "js": ["content/capture-button.js", "content/rippling.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/rippling.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.bamboohr.com/*"],
-      "js": ["content/capture-button.js", "content/bamboohr.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/bamboohr.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.myworkdayjobs.com/*", "https://*.myworkdaysite.com/*"],
-      "js": ["content/capture-button.js", "content/workday.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/workday.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.applytojob.com/*"],
-      "js": ["content/capture-button.js", "content/applytojob.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/applytojob.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.adp.com/*"],
-      "js": ["content/capture-button.js", "content/adp.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/adp.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.lever.co/*"],
-      "js": ["content/capture-button.js", "content/lever.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/lever.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.jobvite.com/*"],
-      "js": ["content/capture-button.js", "content/jobvite.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/jobvite.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.paylocity.com/*"],
-      "js": ["content/capture-button.js", "content/paylocity.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/paylocity.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://jobright.ai/*", "https://*.jobright.ai/*"],
-      "js": ["content/capture-button.js", "content/applied-marker.js", "content/jobright.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/applied-marker.js", "content/jobright.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://remoterocketship.com/*", "https://*.remoterocketship.com/*"],
-      "js": ["content/capture-button.js", "content/remoterocketship.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/remoterocketship.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.workable.com/*"],
-      "js": ["content/capture-button.js", "content/workable.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/workable.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
       "matches": ["https://*.smartrecruiters.com/*"],
-      "js": ["content/capture-button.js", "content/smartrecruiters.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/smartrecruiters.js"],
       "run_at": "document_idle",
       "all_frames": true
     }

@@ -125,6 +125,22 @@
           </div>
         </div>
 
+        <div class="field" id="hotkeys">
+          <div class="hotkeys-head">
+            <span class="field-label">Hotkeys</span>
+            <button type="button" class="ghost small-button" id="reset-hotkeys">Reset</button>
+          </div>
+          <div class="hotkey-row">
+            <span id="hotkey-refresh-label">Refresh panel</span>
+            <button type="button" class="secondary small-button hotkey" data-hotkey="refresh" aria-describedby="hotkey-refresh-label" title="Click, then press the new hotkey"></button>
+          </div>
+          <div class="hotkey-row">
+            <span id="hotkey-copy-label">Copy job description</span>
+            <button type="button" class="secondary small-button hotkey" data-hotkey="copyJob" aria-describedby="hotkey-copy-label" title="Click, then press the new hotkey"></button>
+          </div>
+          <p class="small error-text" id="hotkey-error" role="alert" hidden></p>
+        </div>
+
         <footer class="account">
           <div class="avatar" id="user-initial" aria-hidden="true"></div>
           <div class="user-text">
@@ -163,6 +179,7 @@
       </form>
     </dialog>
 
+    <script src="../content/hotkeys.js"></script>
     <script type="module" src="sidepanel.js"></script>
   </body>
 </html>

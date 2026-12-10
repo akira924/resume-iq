@@ -373,6 +373,114 @@ $('retry').addEventListener('click', () => refresh())
 // Reloads the whole side panel page (fresh session check, settings and PDF generator).
 $('reload-panel').addEventListener('click', () => location.reload())
 
+// ---- Hotkeys ----
+
+// Set up by content/hotkeys.js, loaded before this module.
+const hotkeys = globalThis.resumeiqHotkeys
+
+hotkeys.on('refresh', () => location.reload())
+hotkeys.on('copyJob', () => {
+  copyJobFromTab()
+})
+
+// The refresh hotkey pressed on a web page: only the panel of that page's window reloads.
+// Not an async listener: its promise could count as the reply to messages for the background worker.
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type !== 'resumeiq:refresh-panel') return
+  chrome.windows.getCurrent().then(({ id }) => {
+    if (sender.tab?.windowId === id) location.reload()
+  })
+})
+
+// Copies the job open in the active tab, like its capture button does.
+async function copyJobFromTab() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+    // Rejects when the tab has no content script; undefined when no job is open there.
+    const job = await chrome.tabs.sendMessage(tab.id, { type: 'resumeiq:get-job' }).catch(() => null)
+    if (!job) throw new BriefError('No job open in this tab', 'Open a job on a supported job site first.')
+    if (job.error) throw new BriefError('Job not copied', job.error)
+    await navigator.clipboard.writeText(job.text)
+    chrome.tabs.sendMessage(tab.id, { type: 'resumeiq:job-copied' }).catch(() => {})
+    setDocStatus('Job description copied.')
+  } catch (err) {
+    setDocStatus(err.brief || 'Job not copied', 'error', { detail: err.message })
+  }
+}
+
+// Click a hotkey, then press the new one. Esc or leaving the button cancels.
+const hotkeyButtons = [...document.querySelectorAll('[data-hotkey]')]
+let recording = null // the button waiting for a key press
+
+function renderHotkeys() {
+  const current = hotkeys.get()
+  for (const button of hotkeyButtons) {
+    button.textContent = button === recording ? 'Press keys…' : current[button.dataset.hotkey]
+    button.classList.toggle('recording', button === recording)
+  }
+  $('reload-panel').title = `Refresh (${current.refresh})`
+}
+
+function setHotkeyError(text = '') {
+  $('hotkey-error').textContent = text
+  $('hotkey-error').hidden = !text
+}
+
+function setRecording(button) {
+  recording = button
+  hotkeys.setPaused(Boolean(button))
+  renderHotkeys()
+}
+
+for (const button of hotkeyButtons) {
+  const action = button.dataset.hotkey
+
+  button.addEventListener('click', () => {
+    setHotkeyError()
+    setRecording(button)
+  })
+  button.addEventListener('blur', () => {
+    if (recording === button) setRecording(null)
+  })
+  button.addEventListener('keydown', async (e) => {
+    if (recording !== button) return
+    if (e.key === 'Tab' && !e.ctrlKey && !e.altKey) return // moves the focus, which cancels
+    e.preventDefault() // also keeps Space and Enter from clicking the button
+    if (e.repeat) return
+    if (e.key === 'Escape') {
+      setHotkeyError()
+      setRecording(null)
+      return
+    }
+    const hotkey = hotkeys.fromEvent(e)
+    if (!hotkey) return // a modifier on its own: wait for the rest
+    if (!hotkeys.isValid(hotkey)) {
+      setHotkeyError('Include Ctrl or Alt, or use a function key.')
+      return
+    }
+    const current = hotkeys.get()
+    if (Object.keys(current).some((other) => other !== action && current[other] === hotkey)) {
+      setHotkeyError(`${hotkey} is already in use.`)
+      return
+    }
+    setHotkeyError()
+    setRecording(null)
+    try {
+      await hotkeys.save({ ...current, [action]: hotkey })
+    } catch (err) {
+      console.error('Failed to save the hotkey', err)
+      setHotkeyError('Could not save the hotkey.')
+    }
+  })
+}
+
+$('reset-hotkeys').addEventListener('click', () => {
+  setHotkeyError()
+  hotkeys.save(hotkeys.DEFAULTS).catch(() => setHotkeyError('Could not save the hotkeys.'))
+})
+
+hotkeys.onChange(renderHotkeys)
+
 // Links/buttons with data-open="/path" open that page of the web app in a new tab.
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-open]')

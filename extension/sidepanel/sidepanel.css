@@ -400,6 +400,29 @@ button.ghost:hover:not(:disabled) {
   border-color: var(--border);
 }
 
+/* ---- Hotkeys ---- */
+
+.hotkeys-head,
+.hotkey-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hotkey-row {
+  font-size: 13px;
+}
+
+.hotkey {
+  min-width: 112px;
+}
+
+.hotkey.recording {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
 /* ---- Save location ---- */
 
 .field {

@@ -46,6 +46,17 @@ Copy the AI's output, then click a button in the panel:
 Both use your saved resume customization (font, sizes, margins, theme, header layout). The settings, profile and generator are loaded when the panel's home view opens.
 The generator needs WebAssembly, so `manifest.json` allows `'wasm-unsafe-eval'` for extension pages.
 
+## Hotkeys
+
+| Action | Default |
+| --- | --- |
+| Refresh the side panel | `Alt+Q` |
+| Copy the job description | `Ctrl+Space` |
+
+Edit them under **Hotkeys** in the side panel. They work while the side panel or a site listed in
+`manifest.json` has the focus. For a job board embedded in another company's site, click inside the
+job or the side panel first.
+
 ## How the session is shared
 
 The server keeps the login in an httpOnly `token` cookie. The extension doesn't store tokens.
@@ -66,6 +77,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `manifest.json` | MV3 manifest: side panel, permissions |
 | `background.js` | Makes a toolbar click open the side panel; builds the theme color and resume prompt for the content scripts |
 | `content/chatgpt.js` | Resume / Cover letter buttons above the ChatGPT input, followed by a pencil Q/A button. Resume sends the prompt plus the job description from the clipboard; Q/A sends the prompt saved on the app's AI Prompt page (`GET /api/prompts`) |
+| `content/hotkeys.js` | Hotkeys for the panel refresh and the job copy. Loaded before every other content script and by the side panel |
 | `content/capture-button.js` | The job site capture button: round binoculars button at the bottom left, shown while you are signed in and a job is open. Copies the job word for word; the icon then crossfades to a check mark and back. Loaded before each site script below |
 | `content/ziprecruiter.js` | ZipRecruiter: job title, location line, `Company: <name>` and the job description |
 | `content/greenhouse.js` | Greenhouse job boards, including ones embedded in company career pages: the job header (title, location; not the Apply button) and the job description |

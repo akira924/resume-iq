@@ -10,6 +10,8 @@
 // the user's resume theme. It shows only while the user is signed in to ResumeIQ and a job is
 // open. After a copy, the binoculars fade out and a check mark fades in, then back.
 //
+// The copy hotkey (see hotkeys.js) does the same as a click, while the button shows.
+//
 // It lives directly under <html> with position: fixed, so the site's re-renders can't remove it.
 // Content scripts of one extension share a global scope per frame, which is how the site scripts
 // reach `resumeiqCapture`.
@@ -150,9 +152,7 @@ var resumeiqCapture = (() => {
       copiedTimer = setTimeout(() => button.classList.remove('copied'), FADE_MS + CHECK_HOLD_MS)
     }
 
-    button.addEventListener('click', async (e) => {
-      e.preventDefault()
-      e.stopPropagation()
+    async function copyJob() {
       try {
         await writeClipboard(captureJob())
         statusEl.textContent = ''
@@ -160,6 +160,35 @@ var resumeiqCapture = (() => {
       } catch (err) {
         console.error('[ResumeIQ] capture failed', err)
         showError(err.message || 'Something went wrong.')
+      }
+    }
+
+    button.addEventListener('click', (e) => {
+      e.preventDefault()
+      e.stopPropagation()
+      copyJob()
+    })
+
+    resumeiqHotkeys.on('copyJob', () => {
+      if (host.hidden) return false
+      copyJob()
+    })
+    resumeiqHotkeys.onChange(({ copyJob: hotkey }) => {
+      button.title = `Copy job description (ResumeIQ, ${hotkey})`
+    })
+
+    // The hotkey pressed in the side panel: the panel has the focus, so it writes the clipboard.
+    // It reaches every frame of the tab; only the one with the job answers.
+    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+      if (host.hidden) return
+      if (message?.type === 'resumeiq:get-job') {
+        try {
+          sendResponse({ text: captureJob() })
+        } catch (err) {
+          sendResponse({ error: err.message || 'Something went wrong.' })
+        }
+      } else if (message?.type === 'resumeiq:job-copied') {
+        showCopied()
       }
     })
 
