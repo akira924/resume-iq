@@ -12,7 +12,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, isVisible, textOf, oneLine, tidy } = resumeiqCapture
 
   const SELECTORS = {
     title: 'h1[data-ui="job-title"]',
@@ -27,17 +27,6 @@
     const description = document.querySelector(SELECTORS.sections[0])
     return description && isVisible(description) ? description : null
   }
-
-  // Drop whitespace-only lines and keep at most one blank line in a row.
-  const tidy = (text) =>
-    text
-      .split('\n')
-      .map((line) => (line.trim() ? line : ''))
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
-
-  const oneLine = (el) => textOf(el).replace(/\s+/g, ' ').trim()
 
   // The block right after the title: a line of tags (Remote, IT, Full time) set side by side with
   // no text between them, then one block per location. Tags are joined with " | ", locations go

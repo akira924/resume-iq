@@ -11,7 +11,7 @@
 // It also marks job cards in the list whose company already has a folder in the ResumeIQ save
 // location (see applied-marker.js).
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     details: 'section[data-testid="job-details"]',
@@ -26,7 +26,7 @@
 
   // The job details panel that's on screen, or null. The list page can keep hidden copies.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.details)].find(isVisible) ?? null
+    return findVisible(SELECTORS.details)
   }
 
   function captureJob() {

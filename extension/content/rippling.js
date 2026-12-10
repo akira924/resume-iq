@@ -7,7 +7,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, isVisible, textOf, findVisible } = resumeiqCapture
 
   // ATS_htmlPreview is Rippling's stable class name. The title's class (css-y51iej) is generated
   // and may change between releases, so it is only a fallback: the title is found as the h1 next
@@ -19,7 +19,7 @@
 
   // The job description that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
+    return findVisible(SELECTORS.description)
   }
 
   // The nearest h1 around the description that is not part of it (the description has its own

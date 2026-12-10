@@ -94,7 +94,7 @@ export async function fileExists(root, subfolder, fileName) {
 const COMPANY_FOLDERS_KEY = 'companyFolders'
 
 // The cached subfolder names ([] when none are known yet).
-export async function getCachedCompanyFolders() {
+async function getCachedCompanyFolders() {
   const stored = await chrome.storage.local.get(COMPANY_FOLDERS_KEY)
   return stored[COMPANY_FOLDERS_KEY] ?? []
 }

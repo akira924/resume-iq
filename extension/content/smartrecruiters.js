@@ -9,7 +9,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, oneLine, tidy, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     description: '[itemprop="description"]',
@@ -20,20 +20,8 @@
 
   // The job description that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
+    return findVisible(SELECTORS.description)
   }
-
-  // SmartRecruiters pads the description with &nbsp; paragraphs: drop whitespace-only lines and
-  // keep at most one blank line in a row.
-  const tidy = (text) =>
-    text
-      .split('\n')
-      .map((line) => (line.trim() ? line : ''))
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
-
-  const oneLine = (el) => textOf(el).replace(/\s+/g, ' ').trim()
 
   // The location is drawn by a web component inside its own shadow root, so the list item has no
   // text of its own. Read the address and workplace type from the component's attributes instead:

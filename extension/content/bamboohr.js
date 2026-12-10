@@ -8,7 +8,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, findVisible } = resumeiqCapture
 
   // BambooRichText and data-fabric-component are stable. The header's class (fabric-1igheb2-content)
   // is generated and may change between releases, so it is only a fallback: the header is found
@@ -21,12 +21,12 @@
 
   // The job description that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
+    return findVisible(SELECTORS.description)
   }
 
   // The block with the job title and the "department - location" line under it.
   function findHeader() {
-    const headline = [...document.querySelectorAll(SELECTORS.headline)].find(isVisible)
+    const headline = findVisible(SELECTORS.headline)
     return headline?.parentElement ?? document.querySelector(SELECTORS.header)
   }
 

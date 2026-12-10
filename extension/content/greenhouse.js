@@ -7,7 +7,7 @@
 //
 // The header's buttons (e.g. "Apply") are left out. The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     header: 'div.job__header',
@@ -16,7 +16,7 @@
 
   // The job description that's on screen, or null (job list, application form only, ...).
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
+    return findVisible(SELECTORS.description)
   }
 
   // The header's text without its buttons, one line per block (title, location).

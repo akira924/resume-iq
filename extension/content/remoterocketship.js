@@ -7,7 +7,7 @@
 // The apply area (Apply Now, resume and save buttons) is left out. The button itself is in
 // capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, tidy, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     job: '[data-component="job-main"]',
@@ -17,17 +17,8 @@
 
   // The job that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.job)].find(isVisible) ?? null
+    return findVisible(SELECTORS.job)
   }
-
-  // Drop whitespace-only lines and keep at most one blank line in a row.
-  const tidy = (text) =>
-    text
-      .split('\n')
-      .map((line) => (line.trim() ? line : ''))
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
 
   // The job's text without the apply area. Parts are read one by one (innerText skips the hidden
   // ones, such as the info tooltips) and the apply area is passed over.

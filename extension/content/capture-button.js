@@ -42,6 +42,33 @@ var resumeiqCapture = (() => {
   // text when the element isn't rendered.
   const textOf = (el) => (el ? (el.innerText || el.textContent || '').trim() : '')
 
+  // The element's text on a single line.
+  const oneLine = (el) => textOf(el).replace(/\s+/g, ' ')
+
+  // Drop whitespace-only lines (sites pad with &nbsp; paragraphs) and keep at most one blank line
+  // in a row.
+  const tidy = (text) =>
+    text
+      .split('\n')
+      .map((line) => (line.trim() ? line : ''))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+
+  // The first match for `selector` that's on screen, or null.
+  const findVisible = (selector, root = document) =>
+    [...root.querySelectorAll(selector)].find(isVisible) ?? null
+
+  // The nearest visible match for `selector` around `el`, or null. Keeps the title and details
+  // to the same job as the description when a page shows several.
+  function findNear(el, selector) {
+    for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+      const match = findVisible(selector, parent)
+      if (match) return match
+    }
+    return null
+  }
+
   function mount({ findJob, captureJob }) {
     if (document.getElementById(HOST_ID)) return
 
@@ -265,5 +292,5 @@ var resumeiqCapture = (() => {
     loadState()
   }
 
-  return { mount, isVisible, textOf }
+  return { mount, isVisible, textOf, oneLine, tidy, findVisible, findNear }
 })()

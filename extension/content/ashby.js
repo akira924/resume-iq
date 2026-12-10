@@ -8,7 +8,7 @@
 // Only the "Overview" tab shows the description; on the "Application" tab the button hides.
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, findVisible } = resumeiqCapture
 
   // Ashby's stable class names; the generated ones next to them (_title_dea4p_33, ...) change
   // between releases.
@@ -19,7 +19,7 @@
 
   // The job description that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
+    return findVisible(SELECTORS.description)
   }
 
   function captureJob() {

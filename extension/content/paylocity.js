@@ -8,7 +8,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, oneLine, tidy, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     details: '.job-preview-details',
@@ -19,18 +19,8 @@
 
   // The job details that are on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.details)].find(isVisible) ?? null
+    return findVisible(SELECTORS.details)
   }
-
-  // Paylocity pads the text with <p><br></p> paragraphs: drop whitespace-only lines and keep at
-  // most one blank line in a row.
-  const tidy = (text) =>
-    text
-      .split('\n')
-      .map((line) => (line.trim() ? line : ''))
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
 
   // The details hold the "Description" and "Requirements" headers and their sections, plus an
   // Apply button shown on small screens. Read every part but the button.
@@ -41,9 +31,6 @@
       .filter(Boolean)
       .join('\n\n')
   }
-
-  // The location line ("Fully Remote • Falls Church, VA") is laid out over several source lines.
-  const oneLine = (el) => textOf(el).replace(/\s+/g, ' ')
 
   function captureJob() {
     const details = findJob()

@@ -13,7 +13,7 @@
 // It also marks job cards in the list whose company already has a folder in the ResumeIQ save
 // location (see applied-marker.js).
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, isVisible, textOf, oneLine, tidy } = resumeiqCapture
 
   // Jobright's class names end in a build hash (index_job-title__Ok618) that can change, so match
   // on the stable prefix.
@@ -35,17 +35,6 @@
     const overview = document.querySelector(SELECTORS.overview)
     return overview && isVisible(overview) ? overview : null
   }
-
-  // Drop whitespace-only lines and keep at most one blank line in a row.
-  const tidy = (text) =>
-    text
-      .split('\n')
-      .map((line) => (line.trim() ? line : ''))
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
-
-  const oneLine = (el) => textOf(el).replace(/\s+/g, ' ')
 
   // Only the <section>s of the overview (outermost ones, so nested sections aren't copied twice),
   // skipping the first two.

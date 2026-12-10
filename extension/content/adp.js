@@ -9,7 +9,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, findVisible, findNear } = resumeiqCapture
 
   const SELECTORS = {
     description: 'div.job-description-data',
@@ -19,17 +19,7 @@
 
   // The job description that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
-  }
-
-  // The nearest visible element matching selector around the description, so the title and
-  // details belong to the same job as the description.
-  function findNear(description, selector) {
-    for (let el = description.parentElement; el; el = el.parentElement) {
-      const match = [...el.querySelectorAll(selector)].find(isVisible)
-      if (match) return match
-    }
-    return null
+    return findVisible(SELECTORS.description)
   }
 
   function captureJob() {

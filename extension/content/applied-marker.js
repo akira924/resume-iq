@@ -141,5 +141,5 @@ var resumeiqApplied = (() => {
     load()
   }
 
-  return { watch, companyKey, firstTextOf }
+  return { watch, firstTextOf }
 })()

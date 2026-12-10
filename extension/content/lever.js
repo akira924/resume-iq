@@ -7,7 +7,7 @@
 //
 // The button itself is in capture-button.js.
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, textOf, tidy, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     description: '[data-qa="job-description"]',
@@ -19,7 +19,7 @@
 
   // The first section of the job description that's on screen, or null.
   function findJob() {
-    return [...document.querySelectorAll(SELECTORS.description)].find(isVisible) ?? null
+    return findVisible(SELECTORS.description)
   }
 
   // The description section and the sections after it (requirements, closing description),
@@ -31,16 +31,6 @@
     }
     return sections
   }
-
-  // Lever pads sections with &nbsp; paragraphs: drop whitespace-only lines and keep at most one
-  // blank line in a row.
-  const tidy = (text) =>
-    text
-      .split('\n')
-      .map((line) => (line.trim() ? line : ''))
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
 
   // The title on one line and the categories on the next. The categories are inline boxes with no
   // whitespace between them in the HTML, so the headline's own text runs them together

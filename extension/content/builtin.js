@@ -10,7 +10,7 @@
 // It also marks job cards in the list whose company already has a folder in the ResumeIQ save
 // location (see applied-marker.js).
 ;(() => {
-  const { mount, isVisible, textOf } = resumeiqCapture
+  const { mount, isVisible, textOf, findVisible } = resumeiqCapture
 
   const SELECTORS = {
     company: 'h2.text-pretty-blue.m-0',
@@ -49,7 +49,7 @@
     const description = textOf(findJob())
     if (!description) throw new Error('Could not find the job description.')
 
-    const companyEl = [...document.querySelectorAll(SELECTORS.company)].find(isVisible)
+    const companyEl = findVisible(SELECTORS.company)
     const company = textOf(companyEl)
     const underCompanyEl =
       companyEl &&

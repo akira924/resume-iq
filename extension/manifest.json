@@ -50,7 +50,7 @@
       "all_frames": true
     },
     {
-      "matches": ["https://builtin.com/*", "https://*.builtin.com/*"],
+      "matches": ["https://*.builtin.com/*"],
       "js": ["content/hotkeys.js", "content/capture-button.js", "content/applied-marker.js", "content/builtin.js"],
       "run_at": "document_idle"
     },
@@ -103,13 +103,13 @@
       "all_frames": true
     },
     {
-      "matches": ["https://jobright.ai/*", "https://*.jobright.ai/*"],
+      "matches": ["https://*.jobright.ai/*"],
       "js": ["content/hotkeys.js", "content/capture-button.js", "content/applied-marker.js", "content/jobright.js"],
       "run_at": "document_idle",
       "all_frames": true
     },
     {
-      "matches": ["https://remoterocketship.com/*", "https://*.remoterocketship.com/*"],
+      "matches": ["https://*.remoterocketship.com/*"],
       "js": ["content/hotkeys.js", "content/capture-button.js", "content/remoterocketship.js"],
       "run_at": "document_idle",
       "all_frames": true
