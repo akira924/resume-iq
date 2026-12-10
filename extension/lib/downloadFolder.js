@@ -84,6 +84,52 @@ export async function fileExists(root, subfolder, fileName) {
   }
 }
 
+// ---- Company folder list, for the job site content scripts ----
+//
+// Each company the user generated a resume for has a subfolder in the download folder. Content
+// scripts run under the job site's origin, so they can't open the handle in our IndexedDB; the
+// side panel and background worker keep the subfolder names in chrome.storage.local instead,
+// and the content scripts read them from there to mark jobs the user already targeted.
+
+const COMPANY_FOLDERS_KEY = 'companyFolders'
+
+// The cached subfolder names ([] when none are known yet).
+export async function getCachedCompanyFolders() {
+  const stored = await chrome.storage.local.get(COMPANY_FOLDERS_KEY)
+  return stored[COMPANY_FOLDERS_KEY] ?? []
+}
+
+async function cacheCompanyFolders(names) {
+  const sorted = [...names].sort()
+  const cached = await getCachedCompanyFolders()
+  // Only write a real change, so content scripts don't re-scan the page for nothing.
+  if (JSON.stringify(sorted) !== JSON.stringify(cached)) {
+    await chrome.storage.local.set({ [COMPANY_FOLDERS_KEY]: sorted })
+  }
+  return sorted
+}
+
+// Re-reads the subfolder names from the download folder and caches them. Never prompts: when
+// Chrome hasn't granted read access right now (e.g. after a restart), the cached list is kept.
+// -> the current list.
+export async function refreshCompanyFolders() {
+  try {
+    // Not getDownloadFolder(): it returns null on errors too, and only a save location that
+    // really isn't set should empty the list.
+    const root = await withStore('readonly', (s) => s.get(KEY))
+    if (!root) return await cacheCompanyFolders([])
+    if ((await root.queryPermission({ mode: 'read' })) !== 'granted') return getCachedCompanyFolders()
+    const names = []
+    for await (const entry of root.values()) {
+      if (entry.kind === 'directory') names.push(entry.name)
+    }
+    return await cacheCompanyFolders(names)
+  } catch (err) {
+    console.warn('[ResumeIQ] could not read the download folder', err)
+    return getCachedCompanyFolders()
+  }
+}
+
 // Writes `blob` to <root>/<subfolder>/<fileName>, creating the subfolder if needed.
 // Overwrites an existing file, so check fileExists() first.
 // -> the saved file's FileSystemFileHandle.

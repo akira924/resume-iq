@@ -34,7 +34,7 @@
     },
     {
       "matches": ["https://*.ziprecruiter.com/*"],
-      "js": ["content/capture-button.js", "content/ziprecruiter.js"],
+      "js": ["content/capture-button.js", "content/applied-marker.js", "content/ziprecruiter.js"],
       "run_at": "document_idle"
     },
     {
@@ -127,7 +127,7 @@
       "all_frames": true
     }
   ],
-  "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
+  "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite", "storage"],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   },

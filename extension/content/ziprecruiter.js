@@ -7,6 +7,9 @@
 //   <job description>
 //
 // The button itself is in capture-button.js.
+//
+// It also marks job cards in the list whose company already has a folder in the ResumeIQ save
+// location (see applied-marker.js).
 ;(() => {
   const { mount, isVisible, textOf } = resumeiqCapture
 
@@ -15,6 +18,10 @@
     title: 'h2[data-testid="serp-job-details-title"]',
     employerHeader: 'div[data-testid="employer-details-header"]',
     description: 'div.job-description-html',
+    // A job card in the list, and the company name link at its top. The class names are
+    // generated and change between builds; the test ids and the /co/<company> link are stable.
+    card: 'article[data-testid^="job-card-"]',
+    cardCompany: 'a[href^="/co/"]',
   }
 
   // The job details panel that's on screen, or null. The list page can keep hidden copies.
@@ -44,4 +51,8 @@
   }
 
   mount({ findJob, captureJob })
+  resumeiqApplied.watch({
+    findCards: () => document.querySelectorAll(SELECTORS.card),
+    companyOf: (card) => resumeiqApplied.firstTextOf(card.querySelector(SELECTORS.cardCompany)),
+  })
 })()

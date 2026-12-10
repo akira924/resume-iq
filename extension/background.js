@@ -1,6 +1,7 @@
 import { api } from './lib/api.js'
 import { onSessionChange } from './lib/auth.js'
 import { buildCoverLetterPrompt, buildResumePrompt } from './lib/aiPrompt.js'
+import { refreshCompanyFolders } from './lib/downloadFolder.js'
 import { DEFAULT_THEME, themeAccent } from './lib/themes.js'
 
 // Clicking the toolbar icon opens the side panel instead of a popup.
@@ -59,6 +60,9 @@ async function getContext() {
 const MESSAGE_HANDLERS = {
   'resumeiq:get-context': getContext,
   'resumeiq:get-capture-state': getCaptureState,
+  // For marking jobs already targeted: the company subfolders of the save location. Re-read
+  // from disk when Chrome allows it without a prompt, else the list the side panel last saw.
+  'resumeiq:get-company-folders': refreshCompanyFolders,
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {

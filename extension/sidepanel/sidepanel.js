@@ -7,6 +7,7 @@ import {
   fileExists,
   folderNameFor,
   getDownloadFolder,
+  refreshCompanyFolders,
   saveToFolder,
 } from '../lib/downloadFolder.js'
 import { themeAccent } from '../lib/themes.js'
@@ -137,11 +138,16 @@ function renderFolder(handle) {
 }
 
 getDownloadFolder().then(renderFolder)
+// Keep the company folder list the job sites read (to mark jobs already targeted) current.
+refreshCompanyFolders()
 
 $('choose-folder').addEventListener('click', async () => {
   try {
     const handle = await chooseDownloadFolder()
-    if (handle) renderFolder(handle)
+    if (handle) {
+      renderFolder(handle)
+      refreshCompanyFolders()
+    }
   } catch (err) {
     setDocStatus('Save location not set', 'error', { detail: err.message || 'Could not set the save location.' })
   }
@@ -282,6 +288,7 @@ document.addEventListener('click', async (e) => {
     const { path, file, company } = await generate(kind, text)
     setDocStatus(company, 'success', { file, detail: `Saved to ${path}` })
     if (kind === 'resume') logApplication(company)
+    refreshCompanyFolders()
   } catch (err) {
     if (err instanceof CancelledError) {
       setDocStatus('Cancelled.')
