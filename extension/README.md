@@ -76,6 +76,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `content/workday.js` | Workday job boards (`myworkdayjobs.com`, `myworkdaysite.com`): the job title and the job description |
 | `content/applytojob.js` | JazzHR job boards (`applytojob.com`): the job title, its attributes (location, employment type, experience) and the job description |
 | `content/adp.js` | ADP job boards (`*.adp.com`, such as Workforce Now): the job title, the worker category and locations under it, and the job description |
+| `content/lever.js` | Lever job boards (`jobs.lever.co`, `jobs.eu.lever.co`): the job headline (title, location, team, commitment) and every section of the job description up to the AI disclaimer |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |
