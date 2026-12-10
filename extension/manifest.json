@@ -53,6 +53,12 @@
       "matches": ["https://builtin.com/*", "https://*.builtin.com/*"],
       "js": ["content/capture-button.js", "content/builtin.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.rippling.com/*"],
+      "js": ["content/capture-button.js", "content/rippling.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
