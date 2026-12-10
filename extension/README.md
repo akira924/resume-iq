@@ -101,5 +101,5 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `lib/api.js` | Fetch wrapper (mirrors `client/src/api/client.js`) |
 | `lib/downloadFolder.js` | Remembers the download folder and writes PDFs into its company subfolders |
 | `lib/auth.js` | `getCurrentUser`, `login`, `logout`, `onSessionChange` |
-| `sidepanel/` | Panel UI, including the PDF download buttons |
+| `sidepanel/` | Panel UI, including the PDF download buttons. The header image is loaded from the web app (`client/public/extension-header.jpg`) |
 | `sidepanel/vendor/` | Generated PDF generator (`client/src/resume/exportPdf.jsx`), not committed |

@@ -15,6 +15,10 @@ import { themeAccent } from '../lib/themes.js'
 const $ = (id) => document.getElementById(id)
 const views = ['loading', 'error', 'login', 'home']
 
+// Served by the web app (client/public), so it can't be swapped by replacing a file in the
+// extension folder. If it doesn't load, the header keeps its dark background.
+$('header-image').src = `${APP_URL}/extension-header.jpg`
+
 // ---- Color theme ----
 
 // The panel's accent follows the resume color theme. The last one seen is cached so the
