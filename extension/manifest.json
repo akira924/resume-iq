@@ -95,6 +95,12 @@
       "js": ["content/capture-button.js", "content/jobvite.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.paylocity.com/*"],
+      "js": ["content/capture-button.js", "content/paylocity.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite"],
