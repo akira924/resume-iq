@@ -1,6 +1,7 @@
 // Adds the ResumeIQ action buttons ("Resume", "Cover letter") just above ChatGPT's
 // chat input, left aligned, followed by a pencil "Q/A" button.
-// Buttons use the accent color of the user's resume theme.
+// Buttons use the accent color of the user's resume theme, and show only while the user is
+// signed in to ResumeIQ.
 //
 // The bar is not inserted into ChatGPT's own DOM: React replaces the composer when you
 // switch chats and would drop anything placed next to it. Instead the bar lives directly
@@ -11,6 +12,10 @@
 
   // Gap between the bottom of the buttons and the top of the chat input, in px.
   const GAP = 12
+
+  // The buttons show only while signed in. Unknown until the background worker answers,
+  // so the bar starts hidden.
+  let signedIn = false
 
   // Sniper scope lens: outer ring, crosshair with a gap at the center, and a center dot.
   const SCOPE_ICON = `
@@ -319,9 +324,14 @@
     return input ? { input, composer } : null
   }
 
-  // Put the bar just above the composer's top-left corner, or hide it when there is none.
+  // Put the bar just above the composer's top-left corner, or hide it when there is none
+  // or the user is signed out.
   function place() {
     if (!host.isConnected) document.documentElement.append(host)
+    if (!signedIn) {
+      host.hidden = true
+      return
+    }
     const rect = findComposer()?.composer.getBoundingClientRect()
     if (!rect || rect.width === 0) {
       host.hidden = true
@@ -357,17 +367,24 @@
 
   // ---- Prefetched data: theme color and resume prompt ----
 
-  // { accent, resumePrompt, coverLetterPrompt, qaPrompt, error } from the background worker.
+  // { signedIn, accent, resumePrompt, coverLetterPrompt, qaPrompt, error } from the background worker.
   let context = null
 
   async function loadContext() {
     try {
       context = await chrome.runtime.sendMessage({ type: 'resumeiq:get-context' })
+      signedIn = Boolean(context?.signedIn)
       if (context?.accent) host.style.setProperty('--accent', context.accent)
     } catch {
       // Extension reloaded or service worker unavailable: keep what we had.
     }
+    schedule()
   }
+
+  // The background worker says when the user signs in or out anywhere.
+  chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === 'resumeiq:session-changed') loadContext()
+  })
 
   // Pick up profile or theme changes made in the web app when the user comes back to this tab.
   document.addEventListener('visibilitychange', () => {

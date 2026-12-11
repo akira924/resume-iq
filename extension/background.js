@@ -24,7 +24,8 @@ async function getCaptureState() {
 // The content script on chatgpt.com can't call the app API itself (it runs under the
 // page's origin, so the session cookie and host permission don't apply). It asks here.
 //
-// Returns the button accent color, the resume prompt built without a job description
+// Returns whether the user is signed in (the buttons only show then; a server error
+// doesn't count as signed out), the button accent color, the resume prompt built without a job description
 // (the content script appends the clipboard text under its heading) and the cover letter
 // prompt, and the user's Q/A prompt (edited on the app's AI Prompt page; the resume prompt
 // also includes their Tailored Company Prompt from there). `error` explains
@@ -42,6 +43,7 @@ async function getContext() {
     const p = profile.value.profile
     const companyPrompt = prompts.status === 'fulfilled' ? prompts.value.companyPrompt : ''
     return {
+      signedIn: true,
       accent,
       resumePrompt: buildResumePrompt(p, '', companyPrompt),
       coverLetterPrompt: buildCoverLetterPrompt(p),
@@ -50,11 +52,11 @@ async function getContext() {
     }
   }
   const status = profile.reason?.status
-  const error =
-    status === 401 || status === 403
-      ? 'Sign in to ResumeIQ first (toolbar icon → side panel).'
-      : profile.reason?.message || 'Could not load your ResumeIQ profile.'
-  return { accent, resumePrompt: null, coverLetterPrompt: null, qaPrompt: null, error }
+  const signedIn = !(status === 401 || status === 403)
+  const error = signedIn
+    ? profile.reason?.message || 'Could not load your ResumeIQ profile.'
+    : 'Sign in to ResumeIQ first (toolbar icon → side panel).'
+  return { signedIn, accent, resumePrompt: null, coverLetterPrompt: null, qaPrompt: null, error }
 }
 
 const MESSAGE_HANDLERS = {
