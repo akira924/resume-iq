@@ -88,8 +88,9 @@ let savedPdf = null
 //   error:   "Couldn't shoot: <reason>."
 // The company name is shown as-is, with no period after it; the error sentence ends with
 // exactly one period. `detail` (the saved path, or the full error) becomes the hover
-// tooltip. `file`: the saved PDF's handle; shows the open-PDF button.
-function setDocStatus(text, kind = 'info', { file = null, detail = '' } = {}) {
+// tooltip. `file`: the saved PDF's handle; shows the open-PDF button. `plain`: an error
+// shown as-is, without the "Couldn't shoot:" prefix.
+function setDocStatus(text, kind = 'info', { file = null, detail = '', plain = false } = {}) {
   const notice = $('doc-notice')
   const status = $('doc-status')
   if (kind === 'success') {
@@ -99,7 +100,7 @@ function setDocStatus(text, kind = 'info', { file = null, detail = '' } = {}) {
     name.title = text
     status.replaceChildren('Successful shot at the company.', document.createElement('br'), name)
   } else {
-    status.textContent = kind === 'error' ? `Couldn’t shoot: ${text.replace(/\.+$/, '')}.` : text
+    status.textContent = kind === 'error' && !plain ? `Couldn’t shoot: ${text.replace(/\.+$/, '')}.` : text
   }
   notice.title = detail
   notice.hidden = !text
@@ -158,10 +159,12 @@ $('choose-folder').addEventListener('click', async () => {
 })
 
 // An error with a short `brief` for the status line; `message` holds the full explanation.
+// `plain`: show the brief as-is, without the "Couldn't shoot:" prefix.
 class BriefError extends Error {
-  constructor(brief, message) {
+  constructor(brief, message, { plain = false } = {}) {
     super(message)
     this.brief = brief
+    this.plain = plain
   }
 }
 
@@ -172,10 +175,31 @@ const briefParseError = (message) => (/missing|has no/i.test(message) ? 'JSON mi
 // Resume: the clipboard must hold valid resume JSON.
 // Cover letter: the clipboard must hold cover letter JSON with a "cover_letter" text.
 // Header fields the AI left blank come from the profile.
+// The bullet count the profile asks for in each experience must match the JSON's "sentences"
+// in the experience at the same position; experiences without a count are skipped.
+// -> an error message listing every mismatch, or '' when all match.
+function bulletMismatches(resume, profile) {
+  const mismatches = (profile?.experiences ?? []).flatMap((exp, i) => {
+    const expected = Number(exp?.bullets)
+    if (!(expected > 0)) return []
+    const actual = resume.experience[i]?.sentences.length ?? 0
+    if (actual === expected) return []
+    const name = exp.company?.trim() || `Experience ${i + 1}`
+    return [`${name}: ${actual} bullet${actual === 1 ? '' : 's'}, expected ${expected}`]
+  })
+  return mismatches.length ? `The resume JSON's bullet counts don't match the profile. ${mismatches.join('; ')}.` : ''
+}
+
 const GENERATORS = {
   resume: {
     label: 'resume',
-    parse: (pdf, _data, text) => pdf.parseResumeText(text),
+    parse: (pdf, { profile }, text) => {
+      const parsed = pdf.parseResumeText(text)
+      if (parsed.error) return parsed
+      const mismatch = bulletMismatches(parsed.resume, profile)
+      if (mismatch) throw new BriefError('Bullet count mismatch, need to regenerate.', mismatch, { plain: true })
+      return parsed
+    },
     fileName: (pdf, parsed) => pdf.resumeFileName(parsed.resume.name),
     render: (pdf, { settings }, parsed) => pdf.renderResumePdf(parsed.resume, settings),
   },
@@ -299,7 +323,7 @@ document.addEventListener('click', async (e) => {
       return
     }
     const message = err.message || 'Could not generate the PDF.'
-    setDocStatus(err.brief || 'PDF generation failed', 'error', { detail: message })
+    setDocStatus(err.brief || 'PDF generation failed', 'error', { detail: message, plain: err.plain })
   } finally {
     generating = false
     buttons.forEach((b) => (b.disabled = false))
