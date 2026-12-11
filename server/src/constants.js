@@ -20,4 +20,4 @@ export const STATUS_MESSAGES = Object.freeze({
 // The only Chrome extension version the API accepts. Bump this together with
 // "version" in extension/manifest.json on every extension release; older (or
 // newer) builds are refused until the user installs the matching one.
-export const EXTENSION_VERSION = '0.3.0';
+export const EXTENSION_VERSION = '0.4.0';

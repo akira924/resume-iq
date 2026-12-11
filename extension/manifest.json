@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ResumeIQ",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A sniper never takes a shot without analyzing the target. Your job application should be no different.",
   "minimum_chrome_version": "116",
   "icons": {
