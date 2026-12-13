@@ -95,6 +95,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `content/remoterocketship.js` | Remote Rocketship (`remoterocketship.com`): the company name and the whole job page except the apply area |
 | `content/workable.js` | Workable job boards (`*.workable.com`, such as `apply.workable.com`): the job title, the line under it (workplace, department, job type, locations) and the Description and Requirements sections |
 | `content/smartrecruiters.js` | SmartRecruiters job boards (`*.smartrecruiters.com`, such as `jobs.smartrecruiters.com`): the job title, the job details (location, employment type) and the job description |
+| `content/breezy.js` | Breezy HR job boards (`*.breezy.hr`): the job banner (title; type, department, salary; location) and the job description |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |

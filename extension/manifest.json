@@ -125,6 +125,12 @@
       "js": ["content/hotkeys.js", "content/capture-button.js", "content/smartrecruiters.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.breezy.hr/*"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/breezy.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite", "storage"],
