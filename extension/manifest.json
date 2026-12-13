@@ -39,7 +39,7 @@
     },
     {
       "matches": ["https://*.greenhouse.io/*"],
-      "js": ["content/hotkeys.js", "content/capture-button.js", "content/greenhouse.js"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/applied-marker.js", "content/greenhouse.js"],
       "run_at": "document_idle",
       "all_frames": true
     },

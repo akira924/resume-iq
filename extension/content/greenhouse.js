@@ -28,6 +28,11 @@
     myDescription: 'div.application-description.body',
     myTitle: 'h2.application-form-header--title',
     myCompany: 'h3.application-form-header--company-name',
+    // MyGreenhouse job list
+    card: '[data-provides="search-result"]',
+    cardCompany: 'h4.section-title + p',
+    // The card's bottom row ("Viewed · Just now", "Posted · 2 days ago").
+    cardFooterText: 'a > div:last-child > p',
   }
 
   // The job description that's on screen, or null (job list, application form only, ...).
@@ -63,4 +68,16 @@
   }
 
   mount({ findJob, captureJob })
+
+  // MyGreenhouse job list: mark cards of companies the user already generated a resume for. The
+  // mark sits at the bottom right of the card: it's an item of the card's bottom row, moved after
+  // the row's text with `order` and pushed to the right edge with `margin-left: auto`.
+  if (location.hostname === 'my.greenhouse.io') {
+    resumeiqApplied.watch({
+      findCards: () => document.querySelectorAll(SELECTORS.card),
+      companyOf: (card) => resumeiqApplied.firstTextOf(card.querySelector(SELECTORS.cardCompany)),
+      markBefore: (card) => card.querySelector(SELECTORS.cardFooterText),
+      markStyle: 'order:1;margin-left:auto;',
+    })
+  }
 })()
