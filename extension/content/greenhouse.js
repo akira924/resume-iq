@@ -1,22 +1,38 @@
-// Greenhouse job boards (job-boards.greenhouse.io and the boards companies embed in their own
-// careers pages): copies the open job, word for word:
+// Greenhouse: copies the open job, word for word. Two layouts:
+//
+// Job boards (job-boards.greenhouse.io and the boards companies embed in their own careers
+// pages):
 //
 //   <job header: title and location>
 //
 //   <job description>
 //
-// The header's buttons (e.g. "Apply") are left out. The button itself is in capture-button.js.
+// The header's buttons (e.g. "Apply") are left out.
+//
+// MyGreenhouse (my.greenhouse.io), the job panel next to the job list:
+//
+//   <job title>
+//   Company: <company>
+//
+//   <job description>
+//
+// The button itself is in capture-button.js.
 ;(() => {
-  const { mount, textOf, findVisible } = resumeiqCapture
+  const { mount, textOf, oneLine, findVisible, findNear } = resumeiqCapture
 
   const SELECTORS = {
+    // Job boards
     header: 'div.job__header',
     description: 'div.job__description.body',
+    // MyGreenhouse
+    myDescription: 'div.application-description.body',
+    myTitle: 'h2.application-form-header--title',
+    myCompany: 'h3.application-form-header--company-name',
   }
 
   // The job description that's on screen, or null (job list, application form only, ...).
   function findJob() {
-    return findVisible(SELECTORS.description)
+    return findVisible(SELECTORS.description) ?? findVisible(SELECTORS.myDescription)
   }
 
   // The header's text without its buttons, one line per block (title, location).
@@ -33,7 +49,16 @@
     const descriptionEl = findJob()
     const description = textOf(descriptionEl)
     if (!description) throw new Error('Could not find the job description.')
-    const header = headerText(document.querySelector(SELECTORS.header))
+
+    let header
+    if (descriptionEl.matches(SELECTORS.myDescription)) {
+      const title = oneLine(findNear(descriptionEl, SELECTORS.myTitle))
+      const company = oneLine(findNear(descriptionEl, SELECTORS.myCompany))
+      header = [title, company && `Company: ${company}`].filter(Boolean).join('\n')
+    } else {
+      header = headerText(document.querySelector(SELECTORS.header))
+    }
+
     return header ? `${header}\n\n${description}` : description
   }
 
