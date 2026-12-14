@@ -131,6 +131,12 @@
       "js": ["content/hotkeys.js", "content/capture-button.js", "content/breezy.js"],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": ["https://*.dayforcehcm.com/*"],
+      "js": ["content/hotkeys.js", "content/capture-button.js", "content/dayforce.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "permissions": ["sidePanel", "cookies", "clipboardRead", "clipboardWrite", "storage"],
