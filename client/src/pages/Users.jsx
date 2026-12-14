@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import { PAGE_SIZES, ROLE_LABELS, STATUS, STATUS_ACTIONS, STATUS_LABELS } from '../constants'
 import ActionMenu from '../components/ActionMenu'
+import ConfirmDialog from '../components/ConfirmDialog'
 import Pagination from '../components/Pagination'
 
 const STATUS_CLASS = {
@@ -12,6 +13,9 @@ const STATUS_CLASS = {
   [STATUS.ACTIVE]: 'active',
   [STATUS.DEACTIVATED]: 'deactivated',
 }
+
+// Offered for every user besides the status actions; asks for confirmation first.
+const DELETE_ITEM = { action: 'delete', label: 'Delete', danger: true }
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
 
@@ -35,6 +39,9 @@ export default function Users() {
   const [reloadKey, setReloadKey] = useState(0)
   const [busyId, setBusyId] = useState(null)
   const [actionError, setActionError] = useState('')
+  // The user waiting for delete confirmation, or null.
+  const [pendingDelete, setPendingDelete] = useState(null)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -76,6 +83,35 @@ export default function Users() {
       // 409 = status changed elsewhere; refresh so the row shows the real state.
       if (err.status === 409) reload()
     } finally {
+      setBusyId(null)
+    }
+  }
+
+  function onAction(target, action) {
+    if (action === DELETE_ITEM.action) {
+      setActionError('')
+      setPendingDelete(target)
+    } else {
+      changeStatus(target, action)
+    }
+  }
+
+  async function confirmDelete() {
+    const target = pendingDelete
+    setDeleting(true)
+    setBusyId(target.id)
+    try {
+      await api(`/users/${target.id}`, { method: 'DELETE' })
+      setPendingDelete(null)
+      // Reload so the total, page count and the rows filling the gap are right.
+      reload()
+    } catch (err) {
+      setPendingDelete(null)
+      setActionError(`Couldn’t delete ${target.name}: ${err.message}`)
+      // 404 = already deleted elsewhere; refresh so the row disappears.
+      if (err.status === 404) reload()
+    } finally {
+      setDeleting(false)
       setBusyId(null)
     }
   }
@@ -129,7 +165,7 @@ export default function Users() {
                 )}
                 {data.users.map((u) => {
                   const isMe = u.id === me.id
-                  const actions = STATUS_ACTIONS[u.status] ?? []
+                  const actions = [...(STATUS_ACTIONS[u.status] ?? []), DELETE_ITEM]
                   return (
                     <tr key={u.id}>
                       <td>
@@ -149,8 +185,8 @@ export default function Users() {
                           <ActionMenu
                             label={`Actions for ${u.name}`}
                             items={actions}
-                            disabled={actions.length === 0 || busyId === u.id}
-                            onSelect={(action) => changeStatus(u, action)}
+                            disabled={busyId === u.id}
+                            onSelect={(action) => onAction(u, action)}
                           />
                         )}
                       </td>
@@ -171,6 +207,29 @@ export default function Users() {
           />
         </>
       )}
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Delete user?"
+        onCancel={() => !deleting && setPendingDelete(null)}
+        actions={
+          <>
+            <button type="button" className="secondary" onClick={() => setPendingDelete(null)} disabled={deleting}>
+              Cancel
+            </button>
+            <button type="button" className="danger" onClick={confirmDelete} disabled={deleting}>
+              {deleting ? 'Deleting…' : 'Delete user'}
+            </button>
+          </>
+        }
+      >
+        {pendingDelete && (
+          <p>
+            <strong>{pendingDelete.name}</strong> ({pendingDelete.email}) will be removed, along with their profile,
+            settings and application history. This can’t be undone.
+          </p>
+        )}
+      </ConfirmDialog>
     </section>
   )
 }

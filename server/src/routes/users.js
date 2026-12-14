@@ -2,6 +2,10 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import { ROLE, STATUS } from '../constants.js';
 import { User } from '../models/User.js';
+import { Profile } from '../models/Profile.js';
+import { PromptSettings } from '../models/PromptSettings.js';
+import { ResumeSettings } from '../models/ResumeSettings.js';
+import { ApplicationLog } from '../models/ApplicationLog.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 
 const router = Router();
@@ -72,6 +76,34 @@ router.patch('/:id/status', async (req, res) => {
   }
 
   res.json({ user: { ...user.toPublic(), createdAt: user.createdAt } });
+});
+
+// DELETE /api/users/:id  Removes the user and everything stored for them (profile, prompt and
+// resume settings, application log) and unpins them from admins' analytics pages. Their
+// sessions stop working because requireAuth no longer finds the user.
+router.delete('/:id', async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+  if (id === req.user._id.toString()) {
+    return res.status(400).json({ message: 'You cannot delete your own account' });
+  }
+
+  const user = await User.findByIdAndDelete(id);
+  if (!user) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+
+  await Promise.all([
+    Profile.deleteMany({ user: user._id }),
+    PromptSettings.deleteMany({ user: user._id }),
+    ResumeSettings.deleteMany({ user: user._id }),
+    ApplicationLog.deleteMany({ user: user._id }),
+    User.updateMany({ analyticsPins: user._id }, { $pull: { analyticsPins: user._id } }),
+  ]);
+
+  res.status(204).end();
 });
 
 export default router;
