@@ -97,6 +97,7 @@ Change `APP_URL` in [lib/config.js](lib/config.js). Then change `host_permission
 | `content/smartrecruiters.js` | SmartRecruiters job boards (`*.smartrecruiters.com`, such as `jobs.smartrecruiters.com`): the job title, the job details (location, employment type) and the job description |
 | `content/breezy.js` | Breezy HR job boards (`*.breezy.hr`): the job banner (title; type, department, salary; location) and the job description |
 | `content/dayforce.js` | Dayforce job boards (`*.dayforcehcm.com`, such as `jobs.dayforcehcm.com`): the job title, the locations and the job description |
+| `content/dover.js` | Dover job boards (`*.dover.com`, such as `app.dover.com`): the job title, the details under it (location, employment type, salary) and the job description |
 | `lib/aiPrompt.js`, `lib/constants.js` | Resume prompt builder (copy of `client/src/aiPrompt.js` and its constants) |
 | `lib/themes.js` | Resume color themes (copy of `client/src/resume/options.js`) |
 | `lib/config.js` | App URL and the name of the session cookie |
