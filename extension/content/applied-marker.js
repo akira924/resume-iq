@@ -12,6 +12,8 @@
 // The folder names come from chrome.storage.local (kept by the side panel and background
 // worker, see lib/downloadFolder.js). Names are compared loosely: case, punctuation, "&"/"and"
 // and trailing legal suffixes like "Inc." or "LLC" are ignored, so "Acme, Inc." matches an "Acme" folder.
+//
+// Marks show only while the user is signed in to ResumeIQ, like the capture button.
 var resumeiqApplied = (() => {
   const MARKER_ATTR = 'data-resumeiq-applied'
   const COMPANY_FOLDERS_KEY = 'companyFolders'
@@ -57,6 +59,8 @@ var resumeiqApplied = (() => {
 
   function watch({ findCards, companyOf, markBefore = () => null, markStyle = '' }) {
     let folderKeys = new Set()
+    // Unknown until the background worker answers, so no marks until then.
+    let signedIn = false
 
     function makeMarker(company, inline) {
       const marker = document.createElement('span')
@@ -76,7 +80,7 @@ var resumeiqApplied = (() => {
     // longer matches (the site reuses card elements when the list changes).
     function update() {
       const wanted = new Set()
-      for (const card of findCards()) {
+      for (const card of signedIn ? findCards() : []) {
         const company = (companyOf(card) || '').trim()
         const key = companyKey(company)
         if (!key || !folderKeys.has(key)) continue
@@ -118,9 +122,20 @@ var resumeiqApplied = (() => {
       schedule()
     }
 
+    async function loadSignedIn() {
+      try {
+        const state = await chrome.runtime.sendMessage({ type: 'resumeiq:get-capture-state' })
+        signedIn = Boolean(state?.signedIn)
+      } catch {
+        // Extension reloaded or service worker unavailable: keep what we had.
+      }
+      schedule()
+    }
+
     // Mark from the cached list right away, then ask the background worker: it re-reads the
     // save folder when it can, so folders made or deleted outside ResumeIQ show up too.
     async function load() {
+      loadSignedIn()
       try {
         const stored = await chrome.storage.local.get(COMPANY_FOLDERS_KEY)
         if (stored[COMPANY_FOLDERS_KEY]) setFolders(stored[COMPANY_FOLDERS_KEY])
@@ -134,6 +149,10 @@ var resumeiqApplied = (() => {
     // A resume saved from the side panel updates the list right away.
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes[COMPANY_FOLDERS_KEY]) setFolders(changes[COMPANY_FOLDERS_KEY].newValue)
+    })
+    // The background worker says when the user signs in or out anywhere.
+    chrome.runtime.onMessage.addListener((message) => {
+      if (message?.type === 'resumeiq:session-changed') loadSignedIn()
     })
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') load()
