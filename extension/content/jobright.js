@@ -26,8 +26,8 @@
     // A job card in the list, and the company name in it.
     card: '.job-card-flag-classname',
     cardCompany: '[class*="index_company-name__"]',
-    // The first of the card's action buttons (ban, heart, ...), not counting our own mark.
-    cardAction: '[class*="index_actions-group__"] > :not([data-resumeiq-applied])',
+    // The card's action buttons (ban, heart, ...). The number of applicants comes right before them.
+    cardActions: '[class*="index_actions-group__"]',
   }
 
   // The job overview that's on screen, or null.
@@ -75,6 +75,9 @@
   resumeiqApplied.watch({
     findCards: () => document.querySelectorAll(SELECTORS.card),
     companyOf: (card) => resumeiqApplied.firstTextOf(card.querySelector(SELECTORS.cardCompany)),
-    markBefore: (card) => card.querySelector(SELECTORS.cardAction),
+    // Right of the number of applicants. The auto margin takes up the free space in the row, so the
+    // mark stays next to the number and the buttons stay on the right.
+    markBefore: (card) => card.querySelector(SELECTORS.cardActions),
+    markStyle: 'margin:0 auto 0 8px;',
   })
 })()
