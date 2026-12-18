@@ -42,6 +42,8 @@ function makeStyles(settings) {
     headerSide: { flexShrink: 0, gap: 1 },
     headerStacked: center ? { alignItems: 'center', textAlign: 'center' } : {},
     contactBlock: { alignSelf: 'stretch', marginTop: 2, gap: 1 },
+    // Extra space under the headline, scaled to its font size so it grows and shrinks with it.
+    contactBlockAfterHeadline: { marginTop: fs.headline * 0.4 },
     name: { fontSize: fs.name, fontWeight: 700, color: accent, lineHeight: 1.15 },
     headline: { fontSize: fs.headline, color: MUTED, marginTop: 2 },
     itemLine: { flexDirection: 'row', flexWrap: 'wrap' },
@@ -218,7 +220,7 @@ function Header({ resume, settings, s }) {
   return (
     <View style={[s.header, s.headerStacked]}>
       {nameBlock}
-      <View style={s.contactBlock}>
+      <View style={[s.contactBlock, resume.headline ? s.contactBlockAfterHeadline : {}]}>
         {lines.map((line, i) => (
           <ItemLine key={i} items={line.items} justify={justify} icons={contactIcons(settings)} s={s} />
         ))}
